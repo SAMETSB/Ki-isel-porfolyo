@@ -1,0 +1,146 @@
+<?php include 'baglan.php'; ?>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samet Taşbaşı | Tasarım & Kodlama Portfolyosu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+    .sosyal-medya-grubu {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+        justify-content: center;
+    }
+    .btn-sosyal {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px; /* Yuvarlak yerine modern karemsi */
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.4rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    /* Her birine kendi rengini verdim ki belirgin olsun */
+    .insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .linkd { background: #0077b5; }
+    .gthb  { background: #24292e; }
+
+    .btn-sosyal:hover {
+        transform: translateY(-5px) scale(1.1);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        filter: brightness(1.1);
+    }
+        
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">SAMET TAŞBAŞI</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Giriş</a></li>
+                <li><a href="#projeler">Projelerim</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="container hero-inner">
+            <div class="profil-foto">
+                <img src="img/profil.jpeg" alt="Samet Taşbaşı" onerror="this.src='https://via.placeholder.com/200'">
+            </div>
+                
+    
+                            
+            <div class="tanitim">
+    <h1>Merhaba, Ben SAMET TAŞBAŞI</h1>
+    <p>Web Tasarım ve Kodlama Mezunuyum. Modern, fonksiyonel ve kullanıcı odaklı dijital deneyimler geliştiriyorum.</p>
+    
+    <div class="sosyal-medya-grubu">
+        <a href="https://instagram.com/sametasbasi" target="_blank" class="btn-sosyal insta" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/samet-ta%C5%9Fba%C5%9F%C4%B1-9445a0352/?skipRedirect=true" target="_blank" class="btn-sosyal linkd" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/SAMETSB" target="_blank" class="btn-sosyal gthb" title="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+    </div>
+
+    <a href="#projeler" class="btn-primary" style="margin-top: 30px;">Çalışmalarımı Gör</a>
+</div>
+            
+        </div>
+    </section>
+
+    <section id="projeler" class="container" style="padding: 80px 0;">
+        <h2 style="text-align: center; margin-bottom: 50px;">Seçili Projelerim</h2>
+        <div class="proje-grid">
+            <?php
+            $sorgu = $db->query("SELECT * FROM projeler ORDER BY id DESC");
+            $projeler = $sorgu->fetchAll(PDO::FETCH_ASSOC);
+
+            foreach($projeler as $proje) {
+            ?>
+                <div class="proje-kart">
+                    <div class="proje-resim">
+                        <img src="img/<?php echo $proje['resim_url']; ?>" onerror="this.src='https://via.placeholder.com/350x240'" alt="Proje">
+                    </div>
+                    <div class="proje-icerik">
+                        <h3><?php echo $proje['proje_adi']; ?></h3>
+                        <p><?php echo $proje['aciklama']; ?></p>
+                        
+                        <div class="buton-grubu" style="display: flex; gap: 10px; margin-top: 20px;">
+                            <a href="yazi_detay.php?id=<?php echo $proje['id']; ?>" class="btn-detay" style="flex:1; text-align:center;">İncele</a>
+                            
+                            <?php if(!empty($proje['github_link'])): ?>
+                                <a href="<?php echo $proje['github_link']; ?>" target="_blank" class="btn-github" style="flex:1; text-align:center;">
+                                    GitHub
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+    </section>
+
+    <section id="iletisim" class="container" style="padding: 100px 0; background-color: #f4f7f6; border-radius: 30px; margin-bottom: 50px;">
+        <h2 style="text-align: center; margin-bottom: 40px;">Bana Ulaşın</h2>
+        <div class="iletisim-kutu">
+            <form action="gonder.php" method="POST">
+                <div class="form-grup">
+                    <label>Adınız Soyadınız</label>
+                    <input type="text" name="ad_soyad" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                <div class="form-grup">
+                    <label>E-posta Adresiniz</label>
+                    <input type="email" name="email" required placeholder="E-posta adresinizi girin">
+                </div>
+                <div class="form-grup">
+                    <label>Mesajınız</label>
+                    <textarea name="mesaj" rows="5" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 15px;">Mesajı Gönder</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px 0; color: #888;">
+        <p>&copy; <?php echo date("Y"); ?> Samet Taşbaşı. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+</body>
+</html>
